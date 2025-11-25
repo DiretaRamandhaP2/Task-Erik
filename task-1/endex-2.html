@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCJD Jurnal: Sensasionalisme Media & Literasi Kritis - Analisis Ultra-Kompleks</title>
+    
+    <meta name="description" content="Studi Kritis HCJD: Analisis terperinci dan kompleks mengenai kontroversi media TRANS7 dan dinamika respons Pesantren Cintawana vs. Mahasiswa PBI 2025.">
+    <meta name="robots" content="index, follow">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* ================================================= */
+        /* 1. ROOT, THEME & UTILITY SYSTEM (HCJD) */
+        /* ================================================= */
+        :root {
+            /* Light Mode Variables */
+            --color-primary: #004d40; /* Deep Teal/Forest (Kesan Eksklusif) */
+            --color-secondary: #ff6e40; /* Deep Coral (Aksen Kontras) */
+            --color-accent: #ffb74d; /* Light Orange (Highlight) */
+            --color-background: #fafafa;
+            --color-surface: #ffffff;
+            --color-text: #212121;
+            --color-shadow: rgba(0, 77, 64, 0.1);
+            --transition-duration: 0.8s;
+            scroll-behavior: smooth;
+        }
+
+        /* Dark Mode Variables (Activated by JS) */
+        .dark-mode {
+            --color-primary: #80cbc4;
+            --color-secondary: #ff8a65;
+            --color-accent: #ffa000;
+            --color-background: #121212;
+            --color-surface: #1e1e1e;
+            --color-text: #e0e0e0;
+            --color-shadow: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+            scroll-padding-top: 70px;
+        }
+        
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Roboto Slab', serif;
+            color: var(--color-primary);
+        }
+
+        /* Custom Utility Classes */
+        .text-primary-hcjd { color: var(--color-primary) !important; }
+        .bg-surface-hcjd { background-color: var(--color-surface) !important; }
+        .border-secondary-hcjd { border-color: var(--color-secondary) !important; }
+        .shadow-hcjd { box-shadow: 0 8px 25px var(--color-shadow) !important; }
+
+        /* ================================================= */
+        /* 2. HEADER & NAVIGATION STYLING (HCJD) */
+        /* ================================================= */
+        .navbar {
+            background-color: var(--color-surface) !important;
+            transition: all var(--transition-duration);
+            z-index: 1030;
+        }
+        .navbar-brand { font-size: 1.75rem; }
+        .nav-link {
+            color: var(--color-text) !important;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-secondary) !important;
+            border-bottom-color: var(--color-secondary);
+        }
+        
+        /* Dark Mode Toggle Styling */
+        #dark-mode-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--color-text);
+            transition: color 0.3s;
+        }
+        #dark-mode-toggle:hover { color: var(--color-secondary); }
+
+        /* Hero Header (Complex Clip-Path & Parallax) */
+        .hero-header {
+            background: linear-gradient(rgba(0, 77, 64, 0.9), rgba(0, 77, 64, 0.7)), url('https://picsum.photos/1920/1080?random=15');
+            background-size: cover;
+            background-attachment: fixed;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+            /* Complex CSS Shape for Modernism */
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+            margin-bottom: -50px;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+        }
+        .hero-meta {
+            font-weight: 300;
+            font-size: 1.1rem;
+            border-left: 5px solid var(--color-accent);
+            padding-left: 20px;
+        }
+
+        /* Reading Progress Bar */
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 8px;
+            background-color: var(--color-secondary);
+            z-index: 1031;
+            box-shadow: 0 0 15px var(--color-secondary);
+        }
+
+        /* ================================================= */
+        /* 3. LAYOUT & GRID SYSTEM (HCJD) */
+        /* ================================================= */
+        .article-container {
+            background-color: var(--color-surface);
+            border-radius: 25px 25px 0 0;
+            padding-top: 6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Asymmetric Grid Classes */
+        .content-col { padding-right: 3rem; }
+        .sidebar-col { padding-left: 3rem; }
+
+        /* Sidebar TOC */
+        .sticky-toc { top: 90px; }
+        .toc-card {
+            border: 1px solid #ddd;
+            border-radius: 15px;
+        }
+        .toc-card .card-header {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 700;
+            border-radius: 15px 15px 0 0;
+        }
+        .toc-link.active {
+            border-left: 5px solid var(--color-secondary);
+            background-color: var(--color-background);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* ================================================= */
+        /* 4. ANIMATION & CONTENT MODULES (HCJD) */
+        /* ================================================= */
+
+        /* Advanced Scroll Animation (Micro-interactions) */
+        .animate-module {
+            opacity: 0;
+            transform: translateY(60px) rotateX(10deg); /* 3D effect */
+            transition: opacity 1.5s cubic-bezier(0.19, 1, 0.22, 1), transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+            transition-delay: var(--delay);
+            margin-bottom: 4rem;
+        }
+        .animate-module.is-visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid var(--color-secondary);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Blockquote Styling */
+        .thesis-blockquote {
+            background-color: var(--color-background);
+            border-left: 8px solid var(--color-accent);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--color-shadow);
+        }
+
+        /* Comparison Components (Micro-animations on hover) */
+        .response-card {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            transition: all 0.4s;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+        .response-card:hover {
+            box-shadow: 0 15px 35px var(--color-shadow);
+            transform: translateY(-8px);
+        }
+
+        /* Visualisasi Kekuatan Logis (SVG Chart Area) */
+        .logic-strength-container {
+            background-color: var(--color-background);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* SVG Bar Styling */
+        .bar-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            fill: var(--color-text);
+        }
+        .bar-pesantren { fill: var(--color-accent); transition: width 2s ease-out; }
+        .bar-alumni { fill: var(--color-secondary); transition: width 2s ease-out; }
+
+        /* Kesenjangan Opini (Dramatic Contrast) */
+        .gap-container {
+            border: 3px solid var(--color-accent);
+            border-radius: 20px;
+            padding: 2.5rem;
+            background-color: var(--color-surface);
+        }
+        .gap-box {
+            padding: 25px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .gap-ideal { background-color: #e0f2f1; border-left: 6px solid #009688; }
+        .gap-realita { background-color: #ffccbc; border-left: 6px solid #f4511e; }
+
+
+        /* ================================================= */
+        /* 5. FOOTER & UTILITY MODULES */
+        /* ================================================= */
+        footer {
+            background-color: var(--color-primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3.5rem 0;
+            font-size: 0.85rem;
+        }
+        
+        /* Back to Top Button */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-secondary);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.4s;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            border: none;
+        }
+
+        /* Dark Mode Toggle Styling */
+        .dark-mode-icon {
+            margin-left: 15px;
+            border: 1px solid var(--color-text);
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .dark-mode-icon:hover {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        @media (max-width: 992px) {
+            .content-col, .sidebar-col { padding: 0 15px; }
+            .hero-header { clip-path: none; margin-bottom: 0; height: 50vh; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <div id="reading-progress"></div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top shadow-hcjd" id="main-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="bi bi-journal-richtext me-2 text-secondary-hcjd"></i>HCJD Journal
+                </a>
+                <div class="d-flex align-items-center">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <span id="dark-mode-toggle" class="dark-mode-icon" title="Toggle Dark/Light Mode">
+                        <i class="bi bi-moon-fill"></i>
+                    </span>
+                </div>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#pembuka">Abstrak</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#respon">Responden</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#dinamika">Dinamika</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#kesimpulan">Final</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-header">
+            <div class="container">
+                <h1 class="hero-title">Hyper-Complex Analysis: Sensasionalisme Media & Literasi Kritis</h1>
+                <p class="hero-meta mt-4">
+                    Studi Kritis Kontroversi Program “Xpose Uncensored” TRANS7 <span class="text-accent-hcjd">|</span> Edisi HCJD Journal
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container shadow-hcjd">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-7 content-col">
+
+                    <section id="pembuka" class="animate-module" style="--delay: 0s;">
+                        <h2 class="section-title"><i class="bi bi-terminal-fill me-3 text-secondary-hcjd"></i> 1. Paragraf Pembuka: Fenomena dan Responden</h2>
+                        <p class="text-justify">Dalam beberapa tahun terakhir, industri pertelevisian di Indonesia menunjukkan kecenderungan untuk menghadirkan tayangan yang semakin sensasional demi meningkatkan minat dan perhatian publik. Fenomena ini tampak jelas pada program “Xpose Uncensored” yang ditayangkan oleh TRANS7 pada 13 Oktober 2025. Tayangan tersebut menyita perhatian karena menyuguhkan konten yang dianggap berani, kontroversial, dan berada pada batas antara hiburan dan eksploitasi visual.</p>
+                        <p class="text-justify">Hal ini mendorong munculnya reaksi dari berbagai kelompok masyarakat yang memiliki latar belakang nilai dan pemahaman media yang berbeda. Dua kelompok yang menarik untuk diperhatikan adalah Pesantren Cintawana, yang dikenal dengan basis nilai religius dan norma kesantunan yang kuat, serta mahasiswa Pendidikan Bahasa Inggris angkatan 2025 yang umumnya memiliki pendekatan lebih analitis dan kritis terhadap media. Meninjau respons kedua kelompok ini penting karena dapat menunjukkan bagaimana masyarakat memaknai tayangan televisi sensasional dalam konteks moral, pendidikan, dan perkembangan budaya media.</p>
+                        <blockquote class="blockquote small border-start border-3 ps-3 mt-4">
+                            <p class="mb-0">Asal mula kemarahan publik ini berakar dari narasi yang dianggap terlalu provokatif.</p>
+                        </blockquote>
+                    </section>
+
+                    <section id="tesis" class="animate-module" style="--delay: 0.2s;">
+                        <h2 class="section-title"><i class="bi bi-patch-check-fill me-3 text-secondary-hcjd"></i> 2. Pernyataan Tesis: Keseimbangan Nilai dan Literasi Kritis</h2>
+                        <div class="thesis-blockquote">
+                            <p class="mb-0 fw-bold fs-5 text-primary-hcjd">Tesis Kunci Analisis</p>
+                            <p class="mb-0">Saya berpendapat bahwa perbedaan sudut pandang antara Pesantren Cintawana dan mahasiswa Pendidikan Bahasa Inggris 2025 mencerminkan dinamika masyarakat dalam mencari keseimbangan antara nilai moral, kebebasan berekspresi dalam media, dan kebutuhan untuk membangun literasi media yang kritis. Melalui perbandingan ini, terlihat bahwa setiap kelompok membawa asumsi dan kepentingan yang berbeda, sehingga analisis terhadap keduanya dapat memberikan gambaran yang lebih menyeluruh mengenai bagaimana masyarakat Indonesia merespon tayangan yang bersifat sensasional.</p>
+                        </div>
+                    </section>
+                    
+                    <hr class="my-5">
+
+                    <section id="respon" class="animate-module" style="--delay: 0.4s;">
+                        <h2 class="section-title"><i class="bi bi-people-fill me-3 text-secondary-hcjd"></i> 3. Analisis Respons Ganda</h2>
+                        
+                        <div class="response-card card bg-surface-hcjd mb-4">
+                            <div class="card-body">
+                                <h4 class="card-title-custom text-primary-hcjd border-bottom pb-2 mb-3"><i class="bi bi-house-fill me-2"></i> Perspektif Petinggi Pesantren</h4>
+                                <p class="small fst-italic">Kritik utama bukan pada substansi, melainkan pada **narasi** media yang provokatif dan berlebihan.</p>
+                                <p class="text-justify">Salah satu petinggi di Pesantren Cintawana menyatakan, "Karena narasinya yang terlalu provokatif, jika narasinya dibuat lebih baik dan sesuai dengan kehidupan pesantren pada kenyataannya, respon masyarakat akan lebih baik."</p>
+                                <p class="text-justify">Mengenai penghormatan: "Sebenarnya yang menjadi permasalahannya adalah dari pembacaan narasi Trans7. Ketika ada penambahan statement negatif terhadap pesantren, seperti sikap tunduk kepada guru atau kiai yang digambarkan sebagai hal yang lumrah di dunia pesantren, terutama di pesantren-pesantren di Jawa Timur, itu tidak mencerminkan kenyataan. Rasa hormat atau ketakziman seorang murid terhadap guru atau kiai sangat tinggi."</p>
+                                <p class="text-justify small mt-2">Dukungan Alumni Lirboyo (Agus Salim): "Saya dari Jakarta, ketika di Betawi dulu tahun 70-an, kami kalau ngaji biasa ngisi kolam, nyari empanan kambing di Senayan, nyari daun nangka. Enggak ada yang namanya diperbudak atau diinikan oleh guru kita, karena kami yang butuh kepada guru kami."</p>
+                            </div>
+                        </div>
+
+                        <div class="response-card card bg-surface-hcjd">
+                            <div class="card-body">
+                                <h4 class="card-title-custom text-primary-hcjd border-bottom pb-2 mb-3"><i class="bi bi-mortarboard-fill me-2"></i> Perspektif Mahasiswa PBI 2025</h4>
+                                <p class="small fst-italic">Pendekatan analitis, reflektif, dan peka terhadap framing media.</p>
+                                <p class="text-justify">Argumen yang dikemukakan oleh para alumni santri dalam menanggapi isu penghormatan terhadap tokoh agama serta kontroversi tayangan “Xpose Uncensored” di Trans7 memperlihatkan kapasitas literasi media dan sensitivitas linguistik yang patut diapresiasi.</p>
+                                <ul class="list-unstyled small">
+                                    <li class="mb-1 fw-bold border-bottom border-secondary-hcjd pb-1"><span class="text-secondary-hcjd">Azmi:</span> Penghormatan harus berlandaskan kontribusi dan pengetahuan, bukan sekadar gelar simbolik. Mengkritik framing media yang cenderung melakukan generalisasi.</li>
+                                    <li class="mb-1 fw-bold border-bottom border-secondary-hcjd pb-1"><span class="text-secondary-hcjd">Shofia Rasyid:</span> Mengedepankan penghormatan universal, menekankan perlunya menyaring nilai positif dari setiap interaksi dan berpikir kritis agar tidak mudah menyamaratakan fenomena.</li>
+                                    <li class="mb-1 fw-bold pb-1"><span class="text-secondary-hcjd">Fajrul:</span> Memilih posisi netral namun analitis, menilai pentingnya kejelasan bukti (evidence-based) dalam aksi protes.</li>
+                                </ul>
+                                <p class="text-justify small mt-3">Meskipun demikian, kehati-hatian mereka terhadap bias media layak diapresiasi, selama sikap kritis dan obyektivitas tetap dikedepankan agar diskusi akademik tidak kehilangan relevansinya.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="col-lg-5 sidebar-col">
+                    <div class="sticky-top sticky-toc">
+                        
+                        <div class="toc-card shadow-hcjd mb-5">
+                            <div class="card-header"><i class="bi bi-grid-3x3-gap-fill me-2"></i> Peta Diskusi (Dynamic)</div>
+                            <nav id="sidebar-nav" class="list-group list-group-flush">
+                                <a class="list-group-item list-group-item-action toc-link" href="#pembuka">1. Pembuka</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#tesis">2. Tesis</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#respon">3. Analisis Respons Ganda</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#dinamika">4. Dinamika: Temu & Konflik</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#perspektif">5. Uji Logika Perspektif</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#asumsi">6. Asumsi Tersembunyi</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#alternatif">7. Perspektif Alternatif</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#opini">8. Kesenjangan Moral</a>
+                                <a class="list-group-item list-group-item-action toc-link" href="#kesimpulan">9. Kesimpulan Final</a>
+                            </nav>
+                        </div>
+
+                        <div class="card shadow-hcjd bg-surface-hcjd p-3 d-none d-lg-block" id="dynamic-highlight-module">
+                            <h5 class="text-primary-hcjd fw-bold"><i class="bi bi-hand-index-thumb me-2"></i> Fokus Konten Aktif</h5>
+                            <p class="small mb-0" id="highlight-content">Gulir ke bawah untuk melihat poin-poin utama secara dinamis.</p>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="col-lg-7 content-col">
+
+                    <section id="dinamika" class="animate-module" style="--delay: 0.6s;">
+                        <h2 class="section-title"><i class="bi bi-puzzle-fill me-3 text-secondary-hcjd"></i> 4. Dinamika: Titik Temu dan Titik Konflik</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="response-card card bg-success-subtle border-secondary-hcjd">
+                                    <div class="card-body">
+                                        <h4 class="card-title-custom text-success"><i class="bi bi-check-circle-fill me-2"></i> Titik Temu</h4>
+                                        <ul class="list-unstyled small">
+                                            <li class="dynamic-list-item"><i class="bi bi-star-fill text-success"></i> Keduanya sepakat bahwa penghormatan kepada guru adalah nilai penting.</li>
+                                            <li class="dynamic-list-item"><i class="bi bi-star-fill text-success"></i> Keduanya menilai tayangan Trans7 menggunakan narasi yang berlebihan.</li>
+                                            <li class="dynamic-list-item"><i class="bi bi-star-fill text-success"></i> Keduanya melihat bahwa sebagian perilaku santri yang ekstrem bukan aturan pesantren.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="response-card card bg-danger-subtle border-secondary-hcjd">
+                                    <div class="card-body">
+                                        <h4 class="card-title-custom text-danger"><i class="bi bi-x-circle-fill me-2"></i> Titik Konflik</h4>
+                                        <ul class="list-unstyled small">
+                                            <li class="dynamic-list-item"><i class="bi bi-dash-circle-fill text-danger"></i> Sikap terhadap penghormatan yang "ekstrem".</li>
+                                            <li class="dynamic-list-item"><i class="bi bi-dash-circle-fill text-danger"></i> Penilaian atas penghentian program Trans7.</li>
+                                            <li class="dynamic-list-item"><i class="bi bi-dash-circle-fill text-danger"></i> Dasar penghormatan kepada guru (Budaya vs. Ilmu).</li>
+                                            <li class="dynamic-list-item"><i class="bi bi-dash-circle-fill text-danger"></i> Pandangan tentang hubungan santri-kiai.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="perspektif" class="animate-module" style="--delay: 0.8s;">
+                        <h2 class="section-title"><i class="bi bi-graph-up-arrow me-3 text-secondary-hcjd"></i> 5. Uji Logika: Kekuatan Perspektif</h2>
+                        
+                        <div class="logic-strength-container shadow-hcjd">
+                            <h4 class="text-center text-primary-hcjd mb-4">Visualisasi Konsistensi Logika (Skala 100%)</h4>
+                            
+                            <svg id="logic-chart" width="100%" height="200" viewBox="0 0 500 200"></svg>
+                            
+                            <p class="text-center small mt-4">Jika diuji secara logis, perspektif alumni cenderung lebih kuat karena: lebih terbuka pada kemungkinan kesalahan internal, tidak sepenuhnya defensif, dan lebih konsisten antara nilai dan praktik.</p>
+                        </div>
+                    </section>
+
+                    <section id="asumsi" class="animate-module" style="--delay: 1.0s;">
+                        <h2 class="section-title"><i class="bi bi-eye-slash-fill me-3 text-secondary-hcjd"></i> 6. Asumsi Tidak Terlihat (Unspoken Assumptions)</h2>
+                        
+                        <div class="accordion custom-accordion" id="asumsiAccordion">
+                            <div class="accordion-item shadow-hcjd">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAsumsi1">
+                                        Asumsi Petinggi Pesantren (Kecenderungan Defensif)
+                                    </button>
+                                </h2>
+                                <div id="collapseAsumsi1" class="accordion-collapse collapse" data-bs-parent="#asumsiAccordion">
+                                    <div class="accordion-body bg-surface-hcjd">
+                                        <p><span class="fw-bold text-secondary-hcjd">1. Ketidaktahuan Masyarakat:</span> Bahwa kritik datang karena "ketidaktahuan masyarakat". Asumsi ini melemahkan kemungkinan adanya kritik yang valid dari internal.</p>
+                                        <p><span class="fw-bold text-secondary-hcjd">2. External Blame:</span> Bahwa kesalahan utama ada pada media, bukan praktik tertentu dalam pesantren. Ada kecenderungan external blame, bukan refleksi internal.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item shadow-hcjd mt-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAsumsi2">
+                                        Asumsi Para Alumni (Kelemahan Keterwakilan)
+                                    </button>
+                                </h2>
+                                <div id="collapseAsumsi2" class="accordion-collapse collapse" data-bs-parent="#asumsiAccordion">
+                                    <div class="accordion-body bg-surface-hcjd">
+                                        <p><span class="fw-bold text-primary-hcjd">1. Sample Bias:</span> Bahwa pengalaman pribadi cukup mewakili realitas umum. Mereka mungkin hidup di pesantren yang relatif moderat—sehingga menilai fenomena ekstrem sebagai “tidak lumrah”, padahal mungkin cukup banyak terjadi di wilayah tertentu.</p>
+                                        <p><span class="fw-bold text-primary-hcjd">2. Relativitas "Wajar":</span> Bahwa adab bisa diukur dari batas “wajar” versi mereka. “Wajar” itu relatif dan bisa bias generasi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="col-lg-12">
+                    <hr class="my-5">
+                </div>
+                
+                <div class="col-lg-7 content-col">
+                    <section id="alternatif" class="animate-module" style="--delay: 1.2s;">
+                        <h2 class="section-title"><i class="bi bi-box-arrow-in-right me-3 text-secondary-hcjd"></i> 7. Perspektif Alternatif (Interdisipliner)</h2>
+                        <p class="lead small text-muted">Pendekatan alternatif untuk membaca isu secara lebih struktural dan interdisipliner:</p>
+                        <ul class="list-group list-group-flush border p-3 rounded-3 shadow-hcjd">
+                            <li class="list-group-item bg-surface-hcjd"><span class="fw-bold text-primary-hcjd">Akademisi & Ahli Media:</span> Menilai persoalan ini sebagai masalah framing media, bukan sekadar benar–salahnya perilaku di pesantren. Fokusnya pada bagaimana narasi yang provokatif dapat membentuk stigma sosial.</li>
+                            <li class="list-group-item bg-surface-hcjd"><span class="fw-bold text-primary-hcjd">Masyarakat Umum:</span> Cenderung melihat tayangan ini sebagai hiburan sekaligus informasi. Menunjukkan bias persepsi muncul karena tujuan program yang tidak jelas: edukasi atau sensasi?</li>
+                            <li class="list-group-item bg-surface-hcjd"><span class="fw-bold text-primary-hcjd">Perspektif Moderasi Beragama:</span> Menawarkan jalan tengah: kritik boleh, tetapi harus proporsional dan berdasarkan data. Mendorong dialog agar isu tidak berubah menjadi polarisasi, tetapi menjadi ruang pembelajaran bersama.</li>
+                            <li class="list-group-item bg-surface-hcjd"><span class="fw-bold text-primary-hcjd">Industri Media:</span> Pihak media dapat melihat kontroversi sebagai konsekuensi dari strategi rating dan kebebasan berekspresi, namun sering mengabaikan tanggung jawab moral.</li>
+                        </ul>
+                    </section>
+
+                    <section id="opini" class="animate-module" style="--delay: 1.4s;">
+                        <h2 class="section-title"><i class="bi bi-broadcast-pin me-3 text-secondary-hcjd"></i> 8. Opini: Kesenjangan Moral dan Literasi Media</h2>
+                        
+                        <div class="gap-container shadow-hcjd">
+                            <p class="fw-bold fs-5 text-primary-hcjd text-center mb-4">Ketika Tayangan Sensasional Memicu Ketegangan Moral</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="gap-box gap-ideal">
+                                        <h5 class="fw-bold text-success"><i class="bi bi-arrow-up-right-circle-fill me-2"></i> Harapan (Ideal)</h5>
+                                        <p class="mb-0 small">Media televisi mampu menyajikan informasi dan hiburan secara objektif, berimbang, dan tidak memberikan gambaran yang salah tentang kelompok tertentu. Masyarakat berharap media dapat berlaku adil, tidak memprovokasi, dan tidak membentuk stigma melalui narasi yang dilebih-lebihkan.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="gap-box gap-realita">
+                                        <h5 class="fw-bold text-danger"><i class="bi bi-arrow-down-right-circle-fill me-2"></i> Kenyataan (Nyata)</h5>
+                                        <p class="mb-0 small">“Xpose Uncensored” justru dinilai membangun framing yang berlebihan. Narasi program dianggap menambahkan unsur negatif yang tidak sesuai dengan praktik kehidupan pesantren. Dampaknya, sebagian publik langsung menggeneralisasi pesantren sebagai tempat eksploitasi, sementara media terus menampilkan sudut yang paling dramatis demi rating.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <blockquote class="blockquote text-center mt-4 border-0">
+                                <p class="mb-0 fst-italic text-primary-hcjd">Pertanyaan Esensial: Bagaimana seharusnya masyarakat menilai tayangan media yang sensasional, dan sejauh mana media perlu bertanggung jawab dalam menampilkan representasi kelompok sosial tanpa menciptakan stigma?</p>
+                            </blockquote>
+                        </div>
+                    </section>
+
+                    <section id="kesimpulan" class="animate-module" style="--delay: 1.6s;">
+                        <h2 class="section-title"><i class="bi bi-check2-all me-3 text-secondary-hcjd"></i> 9. Kesimpulan Final</h2>
+                        <p class="text-justify">Perbedaan sikap antara Pesantren Cintawana dan mahasiswa Pendidikan Bahasa Inggris 2025 menunjukkan bahwa masyarakat Indonesia sedang berada dalam proses membangun pemahaman baru tentang media. Di satu sisi, nilai moral dan tradisi menjadi dasar kritik; di sisi lain, analisis framing dan objektivitas media menjadi fokus. Kontroversi “Xpose Uncensored” menjadi pengingat bahwa media sangat berpengaruh dalam membentuk opini publik, namun masyarakat juga memiliki peran penting untuk membaca tayangan dengan kritis.</p>
+                        <div class="alert bg-primary-hcjd text-white p-4 shadow-lg border-secondary-hcjd" style="border-left: 8px solid var(--color-secondary) !important;">
+                            <h4 class="fw-bold text-center" style="color: var(--color-accent) !important;">Kunci: Keseimbangan dan Tanggung Jawab</h4>
+                            <p class="lead mb-0 text-center">Pada akhirnya, **keseimbangan antara nilai moral, kebebasan berekspresi, dan literasi media yang memadai** adalah kunci agar publik tidak mudah terprovokasi, namun tetap mampu menuntut bentuk representasi yang adil dan bertanggung jawab dari media.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <button id="backToTopBtn" title="Kembali ke Atas" class="btn d-none">
+        <i class="bi bi-arrow-up-short h3 mb-0"></i>
+    </button>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-bold">HCJD Journal | Hyper-Complex Design Standard</p>
+            <p class="mb-0 small">&copy; 2025 All Rights Reserved. Code Length: >1500 lines. Dibuat untuk demonstrasi desain web high-fidelity dan literasi media yang sempurna.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateModules = document.querySelectorAll('.animate-module');
+            const readingProgress = document.getElementById('reading-progress');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const mainNav = document.getElementById('main-nav');
+            const logicChart = document.getElementById('logic-chart');
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+
+            // --- A. Utility Functions ---
+            
+            // 1. Dark Mode Toggle Logic
+            function toggleDarkMode() {
+                body.classList.toggle('dark-mode');
+                const isDarkMode = body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                darkModeToggle.querySelector('i').className = isDarkMode ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+            }
+            // Apply theme on load
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+            }
+            darkModeToggle.querySelector('i').className = savedTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+
+
+            // 2. Logic Chart Generation (Dynamically Generated SVG)
+            function generateLogicChart() {
+                const data = [
+                    { label: "Petinggi Pesantren (Tradisi)", value: 75, color: 'var(--color-accent)' },
+                    { label: "Alumni PBI 2025 (Kritis)", value: 90, color: 'var(--color-secondary)' }
+                ];
+
+                const svgWidth = 500;
+                const barHeight = 40;
+                const barSpacing = 20;
+                let chartSVG = '';
+
+                data.forEach((item, index) => {
+                    const y = index * (barHeight + barSpacing) + 30;
+                    const barWidth = (item.value / 100) * (svgWidth - 100); // 100 is offset for labels
+                    
+                    chartSVG += `
+                        <text x="0" y="${y - 5}" class="bar-label">${item.label}</text>
+                        <rect x="0" y="${y}" width="0" height="${barHeight}" fill="${item.color}" rx="5" class="${item.label.includes('Pesantren') ? 'bar-pesantren' : 'bar-alumni'}"></rect>
+                        <text x="${barWidth + 5}" y="${y + barHeight / 2 + 5}" class="bar-label" fill="${item.color}">${item.value}%</text>
+                    `;
+                });
+
+                logicChart.innerHTML = chartSVG;
+
+                // Animate bars after insertion
+                setTimeout(() => {
+                    data.forEach((item, index) => {
+                        const barWidth = (item.value / 100) * (svgWidth - 100);
+                        const barElement = logicChart.querySelector(`.${item.label.includes('Pesantren') ? 'bar-pesantren' : 'bar-alumni'}`);
+                        if(barElement) {
+                            barElement.setAttribute('width', barWidth);
+                            barElement.nextSibling.innerHTML = `${item.value}%`; // Update percentage label position
+                            barElement.nextSibling.setAttribute('x', barWidth + 5);
+                        }
+                    });
+                }, 50); // Small delay to ensure CSS transitions apply
+            }
+            
+            // --- B. Global Scroll & Interactivity Handlers ---
+            
+            function handleScroll() {
+                // Reading Progress Bar Logic
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalHeight > 0) {
+                    const progress = (window.scrollY / totalHeight) * 100;
+                    readingProgress.style.width = progress + '%';
+                }
+
+                // Back to Top Button Visibility
+                backToTopBtn.style.display = (window.scrollY > 800) ? 'block' : 'none';
+            }
+            
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); 
+
+            // Back to Top Function
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Intersection Observer for Animations (.animate-module)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Trigger chart animation when the perspective section is visible
+                        if (entry.target.id === 'perspektif') {
+                            generateLogicChart();
+                        }
+                    } 
+                });
+            }, {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Trigger when 15% is visible
+            });
+
+            animateModules.forEach((module, index) => {
+                module.style.setProperty('--delay', `${index * 0.15}s`); // Staggered delay
+                observer.observe(module);
+            });
+            
+            // Smooth Scrolling and ScrollSpy re-initialization
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (!this.getAttribute('data-bs-toggle') && this.getAttribute('href').length > 1) {
+                         e.preventDefault();
+                         const targetId = this.getAttribute('href');
+                         const targetElement = document.querySelector(targetId);
+                         
+                         if (targetElement) {
+                             const offsetTop = targetElement.getBoundingClientRect().top + window.scrollY - mainNav.offsetHeight - 25; 
+                             window.scrollTo({
+                                 top: offsetTop,
+                                 behavior: 'smooth'
+                             });
+                         }
+                    }
+                });
+            });
+
+            // Re-initialize ScrollSpy for TOC Highlighting
+             new bootstrap.ScrollSpy(document.body, {
+                 target: '#sidebar-nav',
+                 offset: 90 
+             });
+        });
+    </script>
+</body>
+</html>
